@@ -5,8 +5,9 @@ const TAU = Math.PI * 2
 const random = (min, max) => min + Math.random() * (max - min)
 
 // Drifting coffee dust and a few slow coffee beans, only for the menu board.
-// The canvas is sticky inside the dark menu section, so the motion stays in
-// that section and stops when the section is off screen.
+// The wrapper covers the dark menu section and clips its content, so the
+// canvas sticks inside that section only and never draws over other sections.
+// The motion stops when the section is off screen.
 export default function MenuParticles() {
   const canvasRef = useRef(null)
 
@@ -159,5 +160,9 @@ export default function MenuParticles() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="menu-particles" aria-hidden="true" />
+  return (
+    <div className="menu-particles" aria-hidden="true">
+      <canvas ref={canvasRef} className="menu-particles__canvas" />
+    </div>
+  )
 }

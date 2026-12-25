@@ -1,14 +1,22 @@
 /* Particle layer for the dark menu board only.
-   Sticky inside .menu-section so it stays in view while the menu scrolls.
-   The negative bottom margin removes it from the layout flow. */
+   The wrapper covers the menu section and clips its content, so the canvas
+   sticks to the screen while the menu scrolls and is cut off at the section
+   edges. It can never draw over the sections above or below. */
 .menu-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.menu-particles__canvas {
   position: sticky;
   top: 0;
-  z-index: 1;
   display: block;
   width: 100%;
   height: 100vh;
-  margin-bottom: -100vh;
+  height: 100svh;
   pointer-events: none;
 }
 

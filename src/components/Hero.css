@@ -409,22 +409,85 @@
   }
 }
 
-/* ============================== Mobile ============================== */
-@media (max-width: 520px) {
+/* ========================== Phone (portrait) ==========================
+   Put the photo right after the title so the hero photo is visible on the
+   first phone screen. The copy wrapper is removed from the box tree so its
+   children can join the column and be ordered around the visual. */
+@media (max-width: 639px) {
+  .hero__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: clamp(1.35rem, 4.5vw, 2rem) clamp(2.5rem, 8vw, 3.25rem);
+  }
+
+  .hero__copy {
+    display: contents;
+  }
+
+  .hero__copy > .eyebrow {
+    order: 1;
+  }
+
   .hero__title {
-    margin-top: 1.1rem;
+    order: 2;
+    margin-top: 0.85rem;
+  }
+
+  .hero__visual {
+    order: 3;
+    align-self: center;
+    justify-self: auto;
+    width: min(100%, 400px);
+    margin-top: clamp(1.5rem, 6vw, 2rem);
+    padding-bottom: 1.5rem;
+  }
+
+  .hero__frame {
+    aspect-ratio: 1 / 1;
+    border-radius: 999px 999px 22px 22px;
+  }
+
+  .hero__lead {
+    order: 4;
+    margin-top: clamp(1.4rem, 5vw, 1.85rem);
   }
 
   .hero__actions {
-    margin-top: 1.9rem;
+    order: 5;
+    margin-top: clamp(1.35rem, 4.5vw, 1.75rem);
   }
 
   .hero__meta {
-    margin-top: 2rem;
+    order: 6;
+    margin-top: clamp(1.5rem, 5vw, 2rem);
+    padding-top: 1.15rem;
+  }
+}
+
+/* ============================== Mobile ============================== */
+@media (max-width: 520px) {
+  .hero__title {
+    margin-top: 0.85rem;
   }
 
   .hero__visual {
     width: min(100%, 360px);
+  }
+
+  .hero__stamp {
+    width: 96px;
+    top: 0.85rem;
+    left: 0.35rem;
+  }
+
+  .hero__note {
+    left: 0.5rem;
+  }
+
+  .hero__controls {
+    right: 0.25rem;
   }
 }
 
@@ -461,6 +524,26 @@
 
   .hero__dot {
     width: 20px;
+  }
+}
+
+/* Small phones (320px and under): keep the whole hero photo in the first screen */
+@media (max-width: 360px) {
+  .hero__grid {
+    padding-top: 1.05rem;
+  }
+
+  .hero__title {
+    margin-top: 0.65rem;
+  }
+
+  .hero__visual {
+    margin-top: 1.15rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .hero__frame {
+    aspect-ratio: 1.08 / 1;
   }
 }
 

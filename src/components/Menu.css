@@ -796,12 +796,31 @@
 /* ============================== Mobile ============================== */
 @media (max-width: 480px) {
   .menu-cat__head {
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .menu-cat__icon {
     width: 34px;
     height: 34px;
+  }
+
+  /* Long category names wrap instead of pushing the count off screen */
+  .menu-cat__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    font-size: clamp(1.2rem, 5.6vw, 1.55rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .menu-cat__rule {
+    display: none;
+  }
+
+  .menu-cat__count {
+    margin-left: auto;
+    letter-spacing: 0.1em;
   }
 
   .menu-cat__sub {
@@ -839,5 +858,9 @@
 
   .menu-row__price {
     font-size: 0.86rem;
+  }
+
+  .menu-cat__index {
+    display: none;
   }
 }

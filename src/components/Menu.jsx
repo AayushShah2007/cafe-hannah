@@ -156,6 +156,7 @@ export default function Menu() {
   const [activeCategory, setActiveCategory] = useState(menuCategories[0].id)
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState(null)
+  const [shortSearchHint, setShortSearchHint] = useState(false)
 
   const searchRef = useRef(null)
   const tabsRef = useRef(null)
@@ -188,6 +189,15 @@ export default function Menu() {
   }, [])
 
   const closeDish = useCallback(() => setOpenId(null), [])
+
+  // A shorter search hint on narrow phones so the placeholder is not cut off
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 480px)')
+    const update = () => setShortSearchHint(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
 
   // "/" jumps to the search box from anywhere on the page
   useEffect(() => {
@@ -350,7 +360,9 @@ export default function Menu() {
               ref={searchRef}
               type="search"
               className="menu-search__input"
-              placeholder="Search the menu — cold coffee, matcha, dosa…"
+              placeholder={
+                shortSearchHint ? 'Search the menu…' : 'Search the menu — cold coffee, matcha, dosa…'
+              }
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={handleSearchKeyDown}
