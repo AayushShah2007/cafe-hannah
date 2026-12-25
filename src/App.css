@@ -1,0 +1,12 @@
+/* App-level layout glue. Shared tokens and utilities live in index.css;
+   each section owns its styles in components/*.css */
+
+#main {
+  display: block;
+}
+
+/* Give top-level anchor targets room below the sticky navbar.
+   Inner sections (menu categories) set their own offset in Menu.css. */
+main > section[id] {
+  scroll-margin-top: calc(var(--header-h) + 6px);
+}

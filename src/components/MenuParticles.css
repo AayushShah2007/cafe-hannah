@@ -1,0 +1,19 @@
+/* Particle layer for the dark menu board only.
+   Sticky inside .menu-section so it stays in view while the menu scrolls.
+   The negative bottom margin removes it from the layout flow. */
+.menu-particles {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: -100vh;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-particles {
+    display: none;
+  }
+}

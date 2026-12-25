@@ -1,0 +1,126 @@
+/* ============================ Bestsellers ============================ */
+
+.bestsellers {
+  background: var(--cream);
+}
+
+.bestsellers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 2.25rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+/* ---------- Editorial product card ---------- */
+.b-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.b-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.15rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--beige);
+  transition:
+    transform 0.55s var(--ease),
+    box-shadow 0.55s var(--ease);
+}
+
+.b-card:hover .b-card__media {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 46px -32px rgba(36, 24, 19, 0.5);
+}
+
+.b-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.b-card:hover .b-card__media img {
+  transform: scale(1.06);
+}
+
+.b-card__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(247, 243, 235, 0.93);
+  color: var(--espresso);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.b-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.b-card__price {
+  letter-spacing: 0.04em;
+  color: var(--espresso);
+}
+
+.b-card__name {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+.b-card__desc {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+/* ============================== Tablet ============================== */
+@media (max-width: 1023px) {
+  .bestsellers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .b-card__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .b-card__desc {
+    max-width: 26rem;
+  }
+}
+
+/* ============================== Mobile ============================== */
+@media (max-width: 419px) {
+  .bestsellers__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .b-card__media {
+    aspect-ratio: 4 / 3;
+  }
+}
