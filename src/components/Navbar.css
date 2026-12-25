@@ -9,7 +9,7 @@
   backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition:
-    background-color 0.4s var(--ease),
+    background 0.4s var(--ease),
     border-color 0.4s var(--ease),
     box-shadow 0.4s var(--ease);
 }
@@ -139,13 +139,16 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--espresso);
+  flex-shrink: 0;
   transition:
-    background-color 0.3s var(--ease),
+    background 0.3s var(--ease),
     color 0.3s var(--ease);
 }
 
-.navbar__toggle:hover {
+.navbar__toggle:hover,
+.navbar__toggle[aria-expanded='true'] {
   background: var(--espresso);
+  border-color: var(--espresso);
   color: var(--cream);
 }
 
@@ -165,34 +168,55 @@
     display: inline-flex;
   }
 
-  /* The panel drops below the bar as an overlay, so the page never shifts
-     and anchor scrolling stays accurate while it opens or closes. */
-  .mobile-panel {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: grid;
-    grid-template-rows: 0fr;
-    background: var(--cream);
-    border-bottom: 1px solid transparent;
-    box-shadow: none;
-    pointer-events: none;
-    transition: grid-template-rows 0.5s var(--ease);
+  /* Keep the bar at full height while the panel is open so the fixed panel
+     starts exactly below it. */
+  .navbar.is-scrolled.is-open .navbar__inner {
+    height: var(--header-h);
   }
 
-  .navbar.is-open .mobile-panel {
-    grid-template-rows: 1fr;
-    border-bottom-color: var(--line);
+  /* The panel is a fixed layer under the header (z 55 < header z 60).
+     It is a sibling of the header, not a child, so no sticky or blur context
+     can clip it, and it always covers the whole screen below the bar. */
+  .mobile-panel {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+    border-top: 1px solid var(--line);
     box-shadow: 0 34px 50px -34px rgba(36, 24, 19, 0.5);
-    max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.35s var(--ease),
+      visibility 0s linear 0.35s;
+  }
+
+  .mobile-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
     pointer-events: auto;
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.35s var(--ease),
+      visibility 0s;
   }
 
   .mobile-panel__inner {
-    overflow: hidden;
-    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
   }
 
   .mobile-nav {
@@ -221,7 +245,7 @@
       color 0.3s var(--ease);
   }
 
-  .navbar.is-open .mobile-nav__link {
+  .mobile-panel.is-open .mobile-nav__link {
     opacity: 1;
     transform: none;
   }
@@ -244,6 +268,7 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    margin-top: auto;
     padding: 1.35rem var(--gutter) 1.75rem;
   }
 

@@ -22,11 +22,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Mobile panel: lock scroll, close on Escape, close when resizing to desktop
+  // Mobile panel: lock page scroll, close on Escape, close when resizing to desktop.
+  // The lock goes on <html>, not <body>: a body overflow lock breaks the sticky
+  // header and would push the header (and menu) off screen when scrolled down.
   useEffect(() => {
     if (!open) return undefined
 
-    document.body.classList.add('no-scroll')
+    const root = document.documentElement
+    root.classList.add('no-scroll')
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setOpen(false)
@@ -34,14 +37,20 @@ export default function Navbar() {
     const onResize = () => {
       if (window.innerWidth >= 960) setOpen(false)
     }
+    // Stop touches outside the panel (e.g. on the header) from scrolling the page
+    const onTouchMove = (event) => {
+      if (!event.target.closest?.('.mobile-panel')) event.preventDefault()
+    }
 
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('resize', onResize)
+    document.addEventListener('touchmove', onTouchMove, { passive: false })
 
     return () => {
-      document.body.classList.remove('no-scroll')
+      root.classList.remove('no-scroll')
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('resize', onResize)
+      document.removeEventListener('touchmove', onTouchMove)
     }
   }, [open])
 
@@ -63,7 +72,8 @@ export default function Navbar() {
   }
 
   return (
-    <header className={`navbar${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+    <>
+      <header className={`navbar${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="container navbar__inner">
         <a
           href="#home"
@@ -116,11 +126,13 @@ export default function Navbar() {
           {open ? <X size={22} aria-hidden="true" /> : <MenuIcon size={22} aria-hidden="true" />}
         </button>
       </div>
+      </header>
 
-      {/* Mobile navigation panel */}
+      {/* Mobile navigation panel: a fixed layer under the header, outside it,
+          so the sticky blurred bar can never clip or hide it. */}
       <div
         id="mobile-menu"
-        className="mobile-panel"
+        className={`mobile-panel${open ? ' is-open' : ''}`}
         inert={!open}
         aria-hidden={!open}
       >
@@ -164,6 +176,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   )
 }
